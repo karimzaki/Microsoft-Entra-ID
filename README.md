@@ -1,8 +1,8 @@
 # Microsoft Entra ID: identity as the control plane
 
-> A password reset is not finished when Active Directory accepts it. It is finished when the cloud stops accepting the old one.
+> Control who can sign in to Microsoft 365, and prove that the controls work.
 
-Most identity incidents I work on are not caused by a missing product. They come from two controls that each work alone and leave a gap together: a reset that never synchronizes, a policy with no condition, an exclusion nobody reviews. This repository is about those gaps.
+Microsoft Entra ID checks every sign-in to Microsoft 365 and Azure. If an attacker can sign in as your user, a firewall does not help. This repository has the sign-in rules, checks and scripts I use to protect identities, mostly in companies that also have Active Directory in their own offices. Many of the guides start with something that went wrong in real work.
 
 ## Start here
 

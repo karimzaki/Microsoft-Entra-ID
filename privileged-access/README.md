@@ -1,6 +1,21 @@
 # Privileged access audit
 
-> Global Administrator is a fire extinguisher, not a daily tool.
+> How to reduce the number of powerful accounts without stopping anyone's work.
+
+## In plain words
+
+An administrator account can change or delete almost everything. Over time, too many people receive that power and keep it. This guide shows how to list who has it, ask each person what they really need, and move them to a smaller role. It also covers the two emergency accounts that every organization needs.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Conditional Access | Rules in Entra ID that decide who can sign in, from where and with what proof |
+| MFA | Multifactor authentication: a second proof besides the password |
+| PIM | Privileged Identity Management: administrator rights only when needed and for a limited time |
+
+</details>
 
 ## The problem
 

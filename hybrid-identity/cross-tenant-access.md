@@ -1,6 +1,20 @@
 # Cross-tenant access that behaves
 
-> Teams federation lets people talk. Cross-tenant synchronization lets them find each other.
+> How to connect two Microsoft 365 organizations, and which feature does what.
+
+## In plain words
+
+Two companies in the same group each have their own Microsoft 365. They want to chat, share files and find each other in search. Microsoft offers four different features for this, and the names are easy to confuse. This guide shows which feature solves which need, and five problems I met when connecting two organizations.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Conditional Access | Rules in Entra ID that decide who can sign in, from where and with what proof |
+| MFA | Multifactor authentication: a second proof besides the password |
+
+</details>
 
 ## The problem
 

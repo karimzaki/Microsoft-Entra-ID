@@ -1,6 +1,19 @@
 # Scripts
 
-> Read first, plan second, change last.
+> Three scripts, and what each one is allowed to change.
+
+## In plain words
+
+Three PowerShell scripts support the guides in this repository. Two only read information. One can create sign-in rules, but only if you add `-Apply`, and only in report-only mode.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Report-only | The rule records what it would do, but does not block |
+
+</details>
 
 | Script | Changes anything? | Purpose |
 |---|---|---|

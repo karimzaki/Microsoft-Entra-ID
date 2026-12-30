@@ -1,6 +1,19 @@
 # Identity Protection and password defense
 
-> Banning a word does not ban the habit. Users add one character and move on.
+> How account lockout, banned passwords and risk rules work together against password attacks.
+
+## In plain words
+
+In a password spray, an attacker tries one common password against many users. Microsoft Entra ID has three defenses: it locks accounts, it rejects weak passwords, and it reacts to risky sign-ins. Companies often set each one alone, so they work against each other. This guide explains how each defense works and gives settings that fit together.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| MFA | Multifactor authentication: a second proof besides the password |
+
+</details>
 
 ## The problem
 

@@ -1,6 +1,21 @@
 # Identity readiness and hunting queries
 
-> Measure first. A policy decision without sign-in data is a guess.
+> Seven queries to run before you enforce a new sign-in rule.
+
+## In plain words
+
+Before you block something, find out who uses it. These seven queries answer that question from your own sign-in logs. For example: who still uses old mail protocols, and which sign-ins are not covered by any rule. They only read data. Paste them into the Logs page of Microsoft Sentinel.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Conditional Access | Rules in Entra ID that decide who can sign in, from where and with what proof |
+| PIM | Privileged Identity Management: administrator rights only when needed and for a limited time |
+| Report-only | The rule records what it would do, but does not block |
+
+</details>
 
 Run these in Microsoft Sentinel. They are read-only.
 

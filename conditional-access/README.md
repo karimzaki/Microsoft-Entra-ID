@@ -1,6 +1,21 @@
 # Conditional Access baseline
 
-> A policy set should be readable as a sentence: who, from where, on what, must prove what.
+> Ten sign-in rules that work as one design, with a safe way to turn them on.
+
+## In plain words
+
+Conditional Access is the set of rules that decides who can sign in, from which device, and with what proof. Many companies add rules one by one for years, until nobody can explain the whole picture. This guide gives you ten small rules that work together. Each rule is a file you can import. All of them start in report-only mode, which means they record what *would* happen and block nobody.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Conditional Access | Rules in Entra ID that decide who can sign in, from where and with what proof |
+| MFA | Multifactor authentication: a second proof besides the password |
+| Report-only | The rule records what it would do, but does not block |
+
+</details>
 
 ## The problem
 

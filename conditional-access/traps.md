@@ -1,6 +1,23 @@
 # Conditional Access traps
 
-> The most dangerous policy is the one that is turned on and matches nothing.
+> Eight mistakes that make a sign-in rule look active while it protects nothing.
+
+## In plain words
+
+A sign-in rule can be switched on and still protect nothing. This page lists eight mistakes I check for in every review. For each one you see what the administrator sees, what is really happening, and how to fix it. At the end there is a four-step test that you can run on any rule.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Conditional Access | Rules in Entra ID that decide who can sign in, from where and with what proof |
+| Report-only | The rule records what it would do, but does not block |
+| Managed identity | An Azure account for a program. No password to store |
+
+</details>
+
+<img src="../visuals/02-policy-matches-nothing.png" alt="A rule that is on and matches nothing" width="560">
 
 | Trap | What you see | What is happening | Fix |
 |---|---|---|---|

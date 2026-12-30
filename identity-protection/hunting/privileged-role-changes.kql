@@ -1,0 +1,10 @@
+// privileged-role-changes | Sentinel | AuditLogs
+// Purpose: Tracks additions to Entra roles, inside and outside PIM.
+// Note: A role added outside PIM deserves the first look.
+// Status: parser-checked, not run on live telemetry.
+AuditLogs
+| where TimeGenerated > ago(7d) and Result =~ "success"
+| where OperationName has "member to role" and OperationName !has "Remove"
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)), Target = tostring(TargetResources[0].userPrincipalName), ThroughPim = OperationName has "PIM"
+| project TimeGenerated, OperationName, ThroughPim, Actor, Target, TargetResources, CorrelationId
+| order by ThroughPim asc, TimeGenerated desc

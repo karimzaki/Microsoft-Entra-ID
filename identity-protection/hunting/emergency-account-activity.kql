@@ -1,0 +1,8 @@
+// emergency-account-activity | Sentinel | SigninLogs
+// Purpose: Alerts on any use of an emergency access account.
+// Note: Use object IDs, not names. Every result needs a recorded reason.
+// Status: parser-checked, not run on live telemetry.
+let EmergencyAccounts = dynamic(["<EMERGENCY_ACCOUNT_OBJECT_ID_1>","<EMERGENCY_ACCOUNT_OBJECT_ID_2>"]);
+SigninLogs
+| where TimeGenerated > ago(1h) and UserId in (EmergencyAccounts)
+| project TimeGenerated, UserPrincipalName, ResultType, ResultDescription, IPAddress, Location, AppDisplayName, CorrelationId

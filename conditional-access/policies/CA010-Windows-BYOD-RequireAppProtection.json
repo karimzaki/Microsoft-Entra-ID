@@ -1,0 +1,40 @@
+{
+  "displayName": "CA010-Windows-BYOD-RequireAppProtection",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "clientAppTypes": [
+      "browser"
+    ],
+    "applications": {
+      "includeApplications": [
+        "Office365"
+      ]
+    },
+    "users": {
+      "includeUsers": [
+        "All"
+      ],
+      "excludeGroups": [
+        "<EMERGENCY_ACCESS_GROUP_ID>"
+      ]
+    },
+    "platforms": {
+      "includePlatforms": [
+        "windows"
+      ]
+    },
+    "devices": {
+      "deviceFilter": {
+        "mode": "exclude",
+        "rule": "device.isCompliant -eq True -or device.trustType -eq \"ServerAD\""
+      }
+    }
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+      "compliantApplication",
+      "compliantDevice"
+    ]
+  }
+}

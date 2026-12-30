@@ -2,6 +2,13 @@
 
 Microsoft Entra ID checks every sign-in to Microsoft 365 and Azure. If an attacker can sign in as your user, a firewall does not help. This repository has the sign-in rules, checks and scripts I use to protect identities, mostly in companies that also have Active Directory in their own offices. Many of the guides start with a common mistake and show how to fix it.
 
+## Portfolio and publishing
+
+- [Project and concept showcase](portfolio/README.md) — curated project briefs, WordPress article outlines and LinkedIn descriptions.
+- [Master portfolio catalog](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/catalog.md) — cross-repository project index and publication workflow.
+
+Technical resources remain the source of truth. Portfolio entries are drafts for review, not claims of public release or production validation.
+
 ## Where to start
 
 1. Read the [Conditional Access baseline](conditional-access/README.md) and the [traps](conditional-access/traps.md).

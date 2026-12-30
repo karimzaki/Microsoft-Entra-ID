@@ -16,30 +16,30 @@ People expect that a password changed in one place is changed in both. There is 
 
 <img src="../visuals/01-password-reset.png" alt="How a password reset did not reach the cloud" width="560">
 
-## The story
+## How it happens
 
-| Step | What happened |
+| Step | What happens |
 |---|---|
-| 1 | An attacker was trying passwords against one user account from the internet. |
-| 2 | An administrator reset the password in Active Directory. |
-| 3 | The administrator selected **User must change password at next logon**. This is a common habit. |
-| 4 | Hours later, the cloud sign-in log showed that the attacker had used the correct password. |
-| 5 | The sign-in did not succeed, because Smart Lockout had already locked the account for that attacker. |
+| 1 | An attacker tries passwords against a user account from the internet. |
+| 2 | An administrator resets the password in Active Directory. |
+| 3 | The administrator selects **User must change password at next logon**. This is a common habit. |
+| 4 | Later, the cloud sign-in log shows that the attacker used the correct password. |
+| 5 | If Smart Lockout is active for that attacker, the sign-in fails. If not, only MFA stands between the attacker and the account. |
 
-Nobody entered the account. But everyone believed that the old password was dead, and it was not.
+Everyone believes that the old password is dead, and it is not.
 
-## Why it happened
+## Why it happens
 
 When you select *User must change password at next logon*, Active Directory treats the new password as temporary. By default, Entra Connect does not copy a temporary password to the cloud for an existing user. The cloud keeps the password it already had.
 
-So there were two passwords for one person:
+So there can be two passwords for one person:
 
 | Place | Password after the reset |
 |---|---|
 | Active Directory (office) | New temporary password |
 | Entra ID (Microsoft 365) | **Old password, still accepted** |
 
-**A note about the documentation.** Microsoft's table says that in this situation the user cannot sign in to Entra ID until the password is changed on-premises. In this case the log showed something different: the old password was still accepted, and the cloud password date had not changed. That is why I always check the date and never assume.
+**A note about the documentation.** Microsoft's table says that in this situation the user cannot sign in to Entra ID until the password is changed on-premises. I have seen the old password still accepted, with no change in the cloud password date. So check the date every time.
 
 ## The correct way to reset during an incident
 
@@ -67,9 +67,9 @@ Yes. Turn on the Entra Connect setting `UserForcePasswordChangeOnLogonEnabled`. 
 
 The *expired account* row is important for contractors. If you use end dates, run a daily job that disables expired accounts.
 
-## Two more lessons from this case
+## Two more lessons
 
-- **Convert all times to UTC first.** One export mixed local time and UTC. The first timeline showed the events in the wrong order.
+- **Convert all times to UTC first.** Some exports mix local time and UTC, and then the timeline shows events in the wrong order.
 - **Protect the Entra Connect server like a domain controller.** It can read password data and change accounts.
 
 The full investigation steps are in [isoc](https://github.com/karimzaki/isoc).

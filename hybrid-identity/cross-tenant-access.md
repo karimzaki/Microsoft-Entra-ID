@@ -1,6 +1,6 @@
 # Cross-tenant access that behaves
 
-Two companies in the same group each have their own Microsoft 365. They want to chat, share files and find each other in search. Microsoft offers four different features for this, and the names are easy to confuse. This guide shows which feature solves which need, and five problems I met when connecting two organizations.
+Two companies in the same group each have their own Microsoft 365. They want to chat, share files and find each other in search. Microsoft offers four different features for this, and the names are easy to confuse. This guide shows which feature solves which need, and five common problems when connecting two organizations.
 
 <details>
 <summary><b>Words used on this page</b></summary>

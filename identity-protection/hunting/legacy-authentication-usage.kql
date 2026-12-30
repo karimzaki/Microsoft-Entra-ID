@@ -1,0 +1,12 @@
+// legacy-authentication-usage | Sentinel | SigninLogs, AADNonInteractiveUserSignInLogs
+// Purpose: Lists legacy clients to fix before enforcing CA002.
+// Note: Check the user type: service mailboxes and scanners are the usual owners.
+// Old mail clients also sign in without the user, so both tables are needed.
+union isfuzzy=true
+(SigninLogs | where TimeGenerated > ago(30d) | project TimeGenerated, UserPrincipalName, AppDisplayName, ClientAppUsed, IPAddress, ResultType),
+(AADNonInteractiveUserSignInLogs | where TimeGenerated > ago(30d) | project TimeGenerated, UserPrincipalName, AppDisplayName, ClientAppUsed, IPAddress, ResultType)
+// These two values are modern clients. Everything else is legacy authentication.
+| where isnotempty(ClientAppUsed) and ClientAppUsed !in ("Browser","Mobile Apps and Desktop clients")
+// Work on accounts with successes. Accounts with failures only are usually under attack and will not break.
+| summarize Attempts=count(), Successes=countif(ResultType == "0"), Addresses=dcount(IPAddress), LastSeen=max(TimeGenerated) by UserPrincipalName, ClientAppUsed, AppDisplayName
+| order by Successes desc, Attempts desc

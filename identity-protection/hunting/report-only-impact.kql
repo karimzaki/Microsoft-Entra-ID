@@ -1,0 +1,12 @@
+// report-only-impact | Sentinel | SigninLogs
+// Purpose: Shows who a report-only policy would block or challenge.
+// Note: reportOnlyInterrupted usually means a prompt; reportOnlyFailure means a block.
+SigninLogs
+| where TimeGenerated > ago(7d) and ResultType == "0"
+// One sign-in is checked against many policies. This gives one row per policy.
+| mv-expand Policy = ConditionalAccessPolicies
+| extend PolicyName = tostring(Policy.displayName), PolicyResult = tostring(Policy.result)
+// Failure: the user would be blocked. Interrupted: the user would be asked for something, for example MFA.
+| where PolicyResult in ("reportOnlyFailure","reportOnlyInterrupted")
+| summarize SignIns=count(), Users=dcount(UserPrincipalName), SampleUsers=make_set(UserPrincipalName,20), Apps=make_set(AppDisplayName,20), Clients=make_set(ClientAppUsed,10) by PolicyName, PolicyResult
+| order by PolicyName asc, Users desc

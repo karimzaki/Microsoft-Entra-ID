@@ -1,0 +1,10 @@
+// admin-tools-by-standard-users | Sentinel | SigninLogs
+// Purpose: Finds Azure CLI and PowerShell use by accounts that may not need it.
+// Note: Failed bursts across many users are a spray signal; hand them to the isoc password spray runbook.
+SigninLogs
+| where TimeGenerated > ago(14d)
+// Command line tools. Attackers also use these client names to test passwords.
+| where AppDisplayName in ("Microsoft Azure CLI","Microsoft Azure PowerShell","Azure Active Directory PowerShell","Microsoft Graph Command Line Tools")
+// Many results with 0 successes points to an attack. Successes by a normal user is a question for that user.
+| summarize SignIns=count(), Successes=countif(ResultType == "0"), Results=make_set(ResultType,10), Addresses=dcount(IPAddress), Countries=make_set(Location,10), LastSeen=max(TimeGenerated) by UserPrincipalName, AppDisplayName
+| order by Successes desc, SignIns desc

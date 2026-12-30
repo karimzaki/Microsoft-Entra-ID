@@ -1,0 +1,11 @@
+// device-code-flow-usage | Sentinel | SigninLogs
+// Purpose: Inventories device code flow before enforcing CA003.
+// Note: OriginalTransferMethod can show later sessions that started with device code flow.
+SigninLogs
+| where TimeGenerated > ago(30d)
+// The first condition finds the sign-in itself. The second finds later sessions that came from it.
+| where AuthenticationProtocol =~ "deviceCode" or OriginalTransferMethod =~ "deviceCodeFlow"
+| extend DirectUse = AuthenticationProtocol =~ "deviceCode"
+// Meeting room devices are expected here. People usually are not.
+| summarize SignIns=count(), DirectUses=countif(DirectUse), Successes=countif(ResultType == "0"), Apps=make_set(AppDisplayName,10), Resources=make_set(ResourceDisplayName,10), Addresses=make_set(IPAddress,10), LastSeen=max(TimeGenerated) by UserPrincipalName
+| order by Successes desc

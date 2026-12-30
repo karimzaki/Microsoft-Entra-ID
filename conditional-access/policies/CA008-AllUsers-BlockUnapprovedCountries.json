@@ -1,0 +1,37 @@
+{
+  "displayName": "CA008-AllUsers-BlockUnapprovedCountries",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "clientAppTypes": [
+      "all"
+    ],
+    "applications": {
+      "includeApplications": [
+        "All"
+      ]
+    },
+    "users": {
+      "includeUsers": [
+        "All"
+      ],
+      "excludeGroups": [
+        "<EMERGENCY_ACCESS_GROUP_ID>",
+        "<APPROVED_TRAVEL_GROUP_ID>"
+      ]
+    },
+    "locations": {
+      "includeLocations": [
+        "All"
+      ],
+      "excludeLocations": [
+        "<APPROVED_COUNTRIES_NAMED_LOCATION_ID>"
+      ]
+    }
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+      "block"
+    ]
+  }
+}

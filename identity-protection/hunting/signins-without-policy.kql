@@ -1,0 +1,9 @@
+// signins-without-policy | Sentinel | SigninLogs
+// Purpose: Finds successful sign-ins that no Conditional Access policy covered.
+// Note: Windows sign-in and device registration can appear here by design. Review the rest.
+SigninLogs
+// Only successful sign-ins count. A failed password never reaches Conditional Access, so it always shows notApplied.
+| where TimeGenerated > ago(7d) and ResultType == "0" and ConditionalAccessStatus == "notApplied"
+// Start with the application that has the most users.
+| summarize SignIns=count(), Users=dcount(UserPrincipalName), SampleUsers=make_set(UserPrincipalName,10), Countries=make_set(Location,10), LastSeen=max(TimeGenerated) by AppDisplayName, ResourceDisplayName, ClientAppUsed, AuthenticationRequirement
+| order by Users desc
